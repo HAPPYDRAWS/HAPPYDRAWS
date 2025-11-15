@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Art Gallery</title>
+<style>
+  body { font-family: sans-serif; text-align: center; background: #f9f9f9; padding: 20px; }
+  h1 { color: #333; }
+  #gallery img { max-width: 80%; margin: 10px; border: 2px solid #ccc; border-radius: 5px; }
+  #upload-section { margin: 20px; }
+  button { padding: 10px 20px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<h1>My Art Gallery</h1>
+
+<div id="gallery"></div>
+
+<!-- Upload section only visible to you -->
+<div id="upload-section" style="display:none;">
+  <input type="file" id="file-input" multiple>
+  <button onclick="uploadArt()">Upload Art</button>
+</div>
+
+<script>
+  const gallery = document.getElementById('gallery');
+  const adminPassword = 'mypassword'; // Change this to your own password
+
+  // Ask for password to enable upload
+  const pass = prompt('Enter password to upload art:');
+  if(pass === adminPassword) {
+    document.getElementById('upload-section').style.display = 'block';
+  }
+
+  function uploadArt() {
+    const files = document.getElementById('file-input').files;
+    for(let i = 0; i < files.length; i++) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        gallery.appendChild(img);
+      }
+      reader.readAsDataURL(files[i]);
+    }
+    // Clear input after upload
+    document.getElementById('file-input').value = '';
+  }
+</script>
+
+</body>
+</html>
